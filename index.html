@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nathee & Techo | LoveOS</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Itim&family=Prompt:wght@300;400;500;600&family=SF+Pro+Display:wght@100;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="bgm" loop><source src="bg-music.mp3" type="audio/mpeg"></audio>
+
+    <div id="lock-screen" onclick="unlockDevice()">
+        <div class="lock-top-area">
+            <div class="ios-lock-icon"><i class="fas fa-lock"></i></div>
+            <div id="lock-date" class="lock-date">Monday, 5 November</div>
+            <div id="lock-time" class="lock-time">12:00</div>
+        </div>
+
+        <div class="lock-bottom-area">
+            <div class="anniversary-widget">
+                <div class="widget-header">
+                    <i class="fas fa-heart" style="color:#FF2D55;"></i> Together For
+                </div>
+                <div class="widget-content">
+                    <div class="widget-item"><span id="d" class="w-num">0</span><span class="w-label">Days</span></div>
+                    <div class="widget-item"><span id="h" class="w-num">0</span><span class="w-label">Hrs</span></div>
+                    <div class="widget-item"><span id="m" class="w-num">0</span><span class="w-label">Min</span></div>
+                </div>
+                <div class="widget-footer">Nathee & Techo</div>
+            </div>
+
+            <div class="swipe-hint-area">
+                <span class="swipe-text">Swipe up to open</span>
+                <div class="home-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="home-screen">
+        <div class="status-bar">
+            <span id="sb-time">12:00</span>
+            <div class="sb-icons"><i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-full"></i></div>
+        </div>
+
+        <div class="app-grid">
+            <div class="app-item" onclick="openApp('story', this)">
+                <div class="app-icon" style="background: linear-gradient(135deg, #FF9A9E, #FECFEF);"><i class="fas fa-book-open"></i></div>
+                <span class="app-name">Story</span>
+            </div>
+            <div class="app-item" onclick="openApp('gallery', this)">
+                <div class="app-icon" style="background: linear-gradient(135deg, #a18cd1, #fbc2eb);"><i class="fas fa-images"></i></div>
+                <span class="app-name">Photos</span>
+            </div>
+            <div class="app-item" onclick="openApp('game', this)">
+                <div class="app-icon" style="background: linear-gradient(135deg, #84fab0, #8fd3f4);"><i class="fas fa-gamepad"></i></div>
+                <span class="app-name">Game</span>
+            </div>
+            <div class="app-item" onclick="toggleMusic()">
+                <div class="app-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);"><i class="fas fa-music"></i></div>
+                <span class="app-name">Music</span>
+            </div>
+            <div class="app-item" onclick="lockDevice()">
+                <div class="app-icon" style="background: linear-gradient(135deg, #434343, #000000); border: 1px solid rgba(255,255,255,0.2);"><i class="fas fa-lock"></i></div>
+                <span class="app-name">Lock</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-layer">
+        
+        <div id="app-story" class="app-window">
+            <div class="window-header">
+                <span class="back-btn" onclick="closeApp('story')"><i class="fas fa-chevron-left"></i> Home</span>
+                <span class="window-title">Our Story</span>
+                <span></span>
+            </div>
+            
+            <div class="window-content scrollable">
+                <div id="envelope-container" class="envelope-area">
+                    <div class="envelope-wrapper" onclick="openEnvelope()">
+                        <div class="envelope-back"></div>
+                        <div class="letter-card">
+                            <div class="letter-text">
+                                <h3>ถึง... เตโช 💌</h3>
+                                <p>"ขอบคุณที่โลกเหวี่ยงเรามาเจอกันนะ<br>ตั้งแต่วันแรกจนถึงวันนี้...<br>รักเตโชที่สุดเลยคับ ❤️"</p>
+                                <button class="btn-read-story" onclick="finishLetter(event)">อ่านเรื่องราวของเรา</button>
+                            </div>
+                        </div>
+                        <div class="envelope-front"></div>
+                        <div class="envelope-top"></div>
+                        <div class="envelope-seal">❤️</div>
+                    </div>
+                    <p class="tap-hint-letter">แตะซองจดหมายเพื่อเปิด</p>
+                </div>
+
+                <div id="timeline-content" class="timeline-container" style="display: none; opacity: 0;">
+                    <div class="timeline-line"></div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <span class="timeline-date">18 มีนาคม 2568</span>
+                            <h3>เจอกันครั้งแรก</h3>
+                            <p>วันที่โลกเหวี่ยงเรามาเจอกัน วันนั้นเตโชใส่เสื้อสีฟ้า จำได้แม่นเลย...</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <span class="timeline-date">ความทรงจำ</span>
+                            <h3>รู้จักกันมากขึ้น</h3>
+                            <p>ขอบคุณที่คอยซัพพอร์ต และเป็นรอยยิ้มให้กันในทุกๆ วันนะ</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot special-dot"></div>
+                        <div class="timeline-card special-card">
+                            <span class="timeline-date" style="color:#FF2D55">05 พฤศจิกายน 2568</span>
+                            <h3 style="color:#FF2D55">เป็นแฟนกัน ❤️</h3>
+                            <p>จุดเริ่มต้นของคำว่า "ตลอดไป" สัญญาจะดูแลอย่างดี</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <span class="timeline-date">อนาคต</span>
+                            <h3>To be continued...</h3>
+                            <p>สร้างความทรงจำใหม่ๆ ไปด้วยกันนะ</p>
+                        </div>
+                    </div>
+                    <div style="height: 100px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="app-gallery" class="app-window">
+            <div class="window-header">
+                <span class="back-btn" onclick="closeApp('gallery')"><i class="fas fa-chevron-left"></i> Home</span>
+                <span class="window-title">Photos</span>
+                <span></span>
+            </div>
+            <div class="window-content no-scroll center-content-col" style="overflow: hidden;">
+                <div class="carousel-3d-container">
+                    <div class="carousel-3d" id="carousel-3d">
+                        <div class="c-item" onclick="selectItem(0)"><img src="https://placehold.co/300x400/FFC6C6/white?text=18+Mar"><div class="c-caption">วันแรก</div></div>
+                        <div class="c-item" onclick="selectItem(1)"><img src="https://placehold.co/300x400/A2D2FF/white?text=Smile"><div class="c-caption">ยิ้มหวาน</div></div>
+                        <div class="c-item" onclick="selectItem(2)"><img src="https://placehold.co/300x400/FAEEE7/594a4e?text=Us"><div class="c-caption">คู่กัน</div></div>
+                        <div class="c-item" onclick="selectItem(3)"><img src="https://placehold.co/300x400/FF8BA7/white?text=05+Nov"><div class="c-caption">วันสำคัญ</div></div>
+                        <div class="c-item" onclick="selectItem(4)"><img src="https://placehold.co/300x400/E85D7B/white?text=Travel"><div class="c-caption">ทริปแรก</div></div>
+                    </div>
+                </div>
+                <div class="gallery-nav">
+                    <button onclick="prevItem()"><i class="fas fa-chevron-left"></i></button>
+                    <button onclick="nextItem()"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div id="app-game" class="app-window">
+            <div class="window-header">
+                <span class="back-btn" onclick="closeApp('game')"><i class="fas fa-chevron-left"></i> Home</span>
+                <span class="window-title">Love Mission</span>
+                <span></span>
+            </div>
+            <div class="window-content center-content">
+                
+                <div id="game-stage-1" class="game-box">
+                    <i class="fas fa-lock" style="font-size:3rem; color:#FF8BA7; margin-bottom:20px;"></i>
+                    <h3>Mission 1</h3>
+                    <p style="font-size:0.9rem; color:#888; margin-bottom:15px;">กรอกรหัสวันครบรอบ (DDMMYY)</p>
+                    <input type="text" id="passcode" placeholder="------" maxlength="6" inputmode="numeric">
+                    <button class="btn-primary" onclick="checkPass()">Unlock</button>
+                    <p id="game-msg" style="color:red; margin-top:10px;"></p>
+                </div>
+
+                <div id="game-stage-2" class="game-box" style="display:none;">
+                    <i class="fas fa-heart" style="font-size:3rem; color:#FF2D55; margin-bottom:10px;"></i>
+                    <h3>Mission 2</h3>
+                    <p style="font-size:0.9rem; color:#888; margin-bottom:15px;">เติมรักให้เต็มหลอด!</p>
+                    <div class="progress-container"><div id="love-bar" class="progress-bar"></div></div>
+                    <div class="heart-clicker" onclick="clickLove()">❤️</div>
+                    <p style="margin-top:10px; font-size:0.8rem;">รัวนิ้วเลย!</p>
+                </div>
+
+                <div id="game-reward" style="display:none; text-align:center; width:90%;">
+                    <h3>Congratulations! 🎉</h3>
+                    <p style="margin-bottom:10px;">ของขวัญสำหรับคนเก่ง</p>
+                    <video controls style="width:100%; border-radius:15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                        <source src="video.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="global-dock" class="dock-bar">
+        <div class="dock-inner">
+            <div class="dock-item" onclick="goHome()"><i class="fas fa-th"></i></div>
+            <div class="dock-sep"></div>
+            <div class="dock-item" onclick="openApp('story', null)"><i class="fas fa-book-open"></i></div>
+            <div class="dock-item" onclick="openApp('gallery', null)"><i class="fas fa-images"></i></div>
+            <div class="dock-item" onclick="openApp('game', null)"><i class="fas fa-gamepad"></i></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
